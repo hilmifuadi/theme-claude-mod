@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Tema kertas buat Claude. Dua belas adegan potongan kertas berjejer, The Great Wave paling lebar, dengan perintah /start-theme 0." width="100%">
+  <img src="assets/banner.png" alt="Tema kertas buat Claude. Dua belas adegan potongan kertas berjejer, tiap adegan punya maskot pixel yang berdiri di atas kotak chat, dengan perintah /start-theme 0." width="100%">
 </p>
 
 <p align="center">
@@ -8,42 +8,70 @@
 
 # theme-claude-mod
 
-pernah ga seharian buka Claude desktop, terus lama-lama bosen sama jendelanya yg polos gitu2 aja?
+Pernah nggak, seharian buka Claude desktop, terus lama-lama bosan sama jendelanya yang polos gitu-gitu aja?
 
-nah iseng-iseng gw bikin mod yg naruh pemandangan dari potongan kertas di belakang chat kalian. warnanya ikut ganti juga, dari sidebar, tulisan, balon chat sampai judul
+Nah, iseng-iseng gue bikin mod yang naruh pemandangan dari potongan kertas di belakang chat kalian. Balon chatnya ikut berubah jadi benda dari pemandangan itu, dan ada maskot pixel kecil yang berdiri di atas kotak chat.
 
 ```
 /start-theme        The Great Wave
 /start-theme 5      Kolam Koi
-/start-theme off    balik ke tampilan asli Claude
+/start-theme off    Balik ke tampilan asli Claude
 ```
 
 ## Temanya
 
-![Kedua belas tema versi terang, nomor 0 sampai 11](assets/themes.png)
+![Kedua belas tema, masing-masing sebagai jendela chat kecil lengkap dengan balon dan maskotnya](assets/themes.id.jpg)
 
-ini gambar latarnya doang ya, bukan screenshot aplikasinya. aslinya nanti ketutup sebagian sama panel Claude
+Ini gambar yang dibuat dari gambar asli mod-nya, ya, bukan screenshot aplikasinya. Semua tema punya versi terang dan gelap. Di gambar ini sengaja gue selang-seling.
 
-| No. | Tema | Yang gerak |
-| --- | --- | --- |
-| 0 | The Great Wave | ombak, perahu, sama cipratannya |
-| 1 | Red Fuji | awan |
-| 2 | Salju Kanbara | salju turun, orang jalan |
-| 3 | Diorama Laut | ikan sama rumput laut |
-| 4 | Torii Sakura | kelopak sakura jatuh |
-| 5 | Kolam Koi | ikan koi |
-| 6 | Lembah Kirigami | awan |
-| 7 | Origami Jepang | bangau |
-| 8 | Mega Mendung | awan batik Cirebon |
-| 9 | Ombak Ukiyo-e | dua ombak sama awan |
-| 10 | Memphis Pop | dua zigzag |
-| 11 | Meja Scrapbook | ga ada, yg ini emang diem |
+| No. | Tema | Pesan kalian | Jawaban Claude | Yang bergerak |
+| --- | --- | --- | --- | --- |
+| 0 | The Great Wave | Kertas biru bermotif ombak | Kertas washi berstempel porselen | Ombak, perahu, dan cipratannya |
+| 1 | Red Fuji | Label koper | Kartu pop-up | Awan |
+| 2 | Salju Kanbara | Lampion kertas | Rumah bersalju | Salju turun dan orang berjalan |
+| 3 | Diorama Laut | Ikan badut | Akuarium | Ikan dan rumput laut |
+| 4 | Torii Sakura | Ema, papan doa dari kayu | Gerbang torii | Kelopak sakura jatuh |
+| 5 | Kolam Koi | Daun teratai | Bingkai bambu | Ikan koi |
+| 6 | Lembah Kirigami | Kartu dengan cemara lipat | Kotak berisi bukit berlapis | Awan |
+| 7 | Origami Jepang | Kertas merah terlipat | Lembar terlipat dengan bangau | Bangau |
+| 8 | Mega Mendung | Awan batik biru | Awan batik merah-emas | Awan batik Cirebon |
+| 9 | Ombak Ukiyo-e | Sepotong laut | Cetakan kayu | Dua ombak dan awan |
+| 10 | Memphis Pop | Balon komik | Jendela komputer 80-an | Dua zigzag |
+| 11 | Meja Scrapbook | Catatan tempel | Kertas berselotip | Nggak ada, yang ini memang diam |
 
-semuanya punya versi terang dan gelap, tinggal ngikut mode Claude kalian
+## Maskotnya
+
+![Dua belas maskot bergantian menganggur, berpikir, memakai alat, dan mengetik](assets/mascots.id.gif)
+
+Maskotnya nunjukin Claude lagi ngapain. Gerakannya beda waktu Claude berpikir, memakai alat, dan mengetik. Kalau lagi nganggur, dia bernapas, berkedip, nengok kanan-kiri, terus ngelakuin kebiasaannya sendiri.
+
+| No. | Maskot | Siapa dia | Waktu Claude memakai alat |
+| --- | --- | --- | --- |
+| 0 | Chidori | Burung cerek | Mematuk gulungan kertas |
+| 1 | Nasubi | Terong, yang di Jepang katanya bawa hoki kalau dimimpiin | Mengayun beliung ke batu |
+| 2 | Yuki-usagi | Kelinci salju | Menyekop salju |
+| 3 | Tako | Gurita berikat kepala | Memperbaiki kapal selam mungil |
+| 4 | Kitsune | Rubah penjaga kuil | Menyapu kelopak sakura |
+| 5 | Kappa | Makhluk sungai berkepala piring air | Memancing koi |
+| 6 | Tanuki | Anjing rakun dengan daun di kepala | Menyiram bibit sampai jadi cemara |
+| 7 | Mike-neko | Kucing belang tiga | Melipat bangau kertas |
+| 8 | Liman | Gajah berikat kepala batik | Membatik pakai canting |
+| 9 | Kujira | Paus kecil | Mengangkat perahu pakai semburannya |
+| 10 | Tivi | Robot berkepala televisi | Menumpuk balok |
+| 11 | Selo | Siput yang cangkangnya gulungan selotip | Menggunting bintang kertas |
+
+- **Geser** ke mana aja di atas kotak chat. Tempatnya diingat, dan dia selalu menghadap ke chat.
+- **Klik**, terus dia pulang ke tempat asalnya sambil ganti mode warna.
+
+## Mode warna
+
+![Tema yang sama dalam mode terang, gelap, dan dua mode campuran](assets/modes.id.jpg)
+
+Tiap maskotnya diklik, modenya pindah ke yang berikutnya. Ada lima: ikut aplikasi, gelap, terang, tampilan gelap di atas latar terang, dan tampilan terang di atas latar gelap.
 
 ## Cara pasang
 
-**Dari aplikasi desktop:** klik **+** di sebelah kotak chat, pilih **Plugins**, terus **Add marketplace**. isi `hilmifuadi/theme-claude-mod`, lanjut **Add plugin**
+**Dari aplikasi desktop:** klik **+** di sebelah kotak chat, pilih **Plugins**, terus **Add marketplace**. Isi `hilmifuadi/theme-claude-mod`, lanjut **Add plugin**.
 
 **Dari Claude Code di terminal:**
 
@@ -51,90 +79,111 @@ semuanya punya versi terang dan gelap, tinggal ngikut mode Claude kalian
 /plugin install great-wave-papercraft --marketplace hilmifuadi/theme-claude-mod
 ```
 
-**Pakai git**, langsung ke folder skills (PowerShell):
+**Pakai Git**, langsung ke folder skills (PowerShell):
 
 ```powershell
 git clone https://github.com/hilmifuadi/theme-claude-mod "$HOME\.claude\skills\great-wave-papercraft"
 ```
 
-habis itu restart Claude atau buka sesi baru. The Great Wave langsung nongol sendiri
+Habis itu, restart Claude atau buka sesi baru. The Great Wave langsung nongol sendiri.
 
 ## Cara pakai
 
-- `/start-theme N` buat ganti tema di sesi yg lagi kalian buka, N nya 0 sampai 11
-- pilihan terakhir diinget, jadi sesi baru ikut tema itu. `off` juga diinget
-- salah ketik angka? tenang, temanya ga berubah, cuma dikasih daftar pilihannya
+- Ketik `/start-theme N` buat ganti tema di sesi yang lagi kalian buka. N-nya dari 0 sampai 11.
+- Tema, mode warna, dan posisi maskot terakhir diingat, jadi sesi baru langsung ikut. `off` juga diingat.
+- Salah ketik angka? Tenang, temanya nggak berubah, cuma dikasih daftar pilihannya.
 
-## Berat ga?
+## Berat nggak?
 
-versi awalnya boros CPU. sekarang geraknya dikerjain kartu grafis, 30 fps
+Latarnya cuma bergerak selama Claude bekerja. Mulai dan berhentinya pelan, empat detik, terus balik jadi gambar diam.
 
-| Diukur di browser tanpa jendela | Animasi CSS (dulu) | Versi sekarang |
+| Total yang dipakai aplikasi Claude | CPU | GPU |
 | --- | --- | --- |
-| CPU, tema 1 sampai 10 | 99 sampai 173% satu inti | 16 sampai 22% satu inti |
+| Tema mati, lagi nganggur | 2,8% | 0,3% |
+| Tema nyala, lagi nganggur | 2,2% | 0,5% |
+| Tema nyala, Claude bekerja | 11% | 34 sampai 45% |
+| Tema nyala, Claude bekerja, mode hemat daya | 6 sampai 12% | 3 sampai 6% |
 
-ngukurnya di satu laptop Windows, ukuran 1530 x 1030, pakai Microsoft Edge dan bukan di dalam Claude nya langsung. jadi di tempat kalian angkanya bisa beda. udah dicoba ganti tema 132 kali juga, memorinya ga naik terus
+Ngukurnya di satu laptop Windows, Core i7-1165G7 dengan grafis Iris Xe, cuma beberapa kali dan sebentar-sebentar. Angkanya itu total aplikasi Claude, bukan temanya doang. Di tempat kalian bisa beda.
+
+Di Windows, latarnya juga diam kalau mode dayanya **Best power efficiency** atau battery saver-nya nyala. Charger dicolok atau dicabut waktu Claude lagi bekerja? Dia menyesuaikan sendiri dalam sekitar sepuluh detik. Maskotnya tetap bergerak, kok.
 
 ## Privasi dan biaya
 
-mod ini ga nyambung ke internet dan ga baca chat kalian. yg disimpen cuma satu, nomor tema terakhir. ganti tema juga ga manggil model
+Mod ini nggak nyambung ke internet, dan nggak membaca atau menyimpan chat kalian. Yang disimpan di komputer kalian cuma tiga: tema, mode warna, dan posisi maskot. Di Windows, dia ngecek setelan daya tiap lima detik selama Claude bekerja. Ganti tema juga nggak memanggil model.
 
 ## Kekurangannya
 
-- dibuat buat Claude desktop dan baru dicoba di Windows. macOS, Linux, sama HP blm dites
-- pasang lewat marketplace udh gw coba pakai `claude plugin install` di Windows, jalan. yg lewat tombol di aplikasi desktop blm gw coba. gw sendiri pakai yg folder skills
-- di beberapa kartu grafis, aplikasinya bisa aja milih nampilin gambar diem
+- Dibuat buat Claude desktop dan baru dicoba di Windows. macOS, Linux, dan HP belum dites.
+- Latar yang diam di mode hemat daya udah dites di laptop beneran. Pengecekan battery saver baru lolos uji otomatis.
+- Pasang lewat marketplace udah gue coba pakai `claude plugin install` di Windows, dan jalan. Yang lewat tombol di aplikasi desktop belum gue coba. Gue sendiri pakai yang folder skills.
+- Di dua mode warna campuran, ada teks kecil bawaan aplikasi yang nempel langsung di gambar, jadi bisa agak susah dibaca.
+- Kalau jendelanya pendek atau sempit banget, maskotnya sembunyi.
+- Di beberapa kartu grafis, aplikasinya bisa aja milih nampilin gambar diam.
 
 ## FAQ
 
 <details>
-<summary>Udah dipasang tp kok ga berubah?</summary>
+<summary>Udah dipasang, tapi kok nggak berubah?</summary>
 
-tutup Claude sampai bener-bener keluar, terus buka lagi. tema dipasang pas sesi mulai, jadi sesi yg udah kebuka duluan masih pakai tampilan lama. kalau masih polos juga, ketik `/start-theme 0`
-
-</details>
-
-<details>
-<summary>Gambarnya muncul tp ga gerak</summary>
-
-kalau nomor 11 emang diem ya. sisanya tunggu beberapa detik dulu, soalnya aplikasinya nampilin gambar diem sebelum mulai gerak
-
-masih diem? bisa jadi lagi ditahan sama aplikasinya. kalau Claude ditutup pas latarnya lagi gerak, kadang dikira kartu grafisnya crash, terus geraknya ditahan 5 menit. tunggu 5 menit, habis itu buka lagi sesinya
+Tutup Claude sampai benar-benar keluar, terus buka lagi. Tema dipasang waktu sesi dimulai, jadi sesi yang udah kebuka duluan masih pakai tampilan lama. Kalau masih polos juga, ketik `/start-theme 0`.
 
 </details>
 
 <details>
-<summary>Cara jalanin perintah git gimana? blm pernah buka PowerShell</summary>
+<summary>Gambarnya muncul, tapi nggak bergerak</summary>
 
-1. pencet tombol Windows, ketik `powershell`, terus Enter. nanti kebuka jendela isinya tulisan
-2. ketik `git --version` terus Enter. kalau keluar angka versi, lanjut. kalau error, pasang Git dulu dari [git-scm.com](https://git-scm.com), terus buka ulang PowerShell nya
-3. copy baris `git clone` dari bagian Cara pasang, klik kanan di jendela PowerShell buat paste, Enter
-4. restart Claude
+Latarnya memang diam sampai Claude mulai bekerja, jadi coba kirim pesan dulu. Nomor 11 memang selalu diam, ya. Di Windows, cek juga mode dayanya bukan **Best power efficiency** dan battery saver-nya mati.
 
-</details>
-
-<details>
-<summary>Cara hapusnya?</summary>
-
-kalau cuma mau balik polos, ketik `/start-theme off` aja
-
-kalau mau dibuang beneran dan dulu masangnya pakai git, hapus folder `.claude\skills\great-wave-papercraft` di folder user kalian, terus restart Claude. kalau masangnya lewat plugin, hapus dari daftar Plugins
+Masih diam? Bisa jadi lagi ditahan sama aplikasinya. Kalau Claude ditutup waktu latarnya lagi bergerak, kadang dikira kartu grafisnya crash, terus geraknya ditahan 5 menit. Tunggu 5 menit, habis itu buka lagi sesinya.
 
 </details>
 
 <details>
-<summary>Bisa pakai gambar sendiri ga?</summary>
+<summary>Maskotnya bisa disembunyiin nggak?</summary>
 
-blm bisa. tema Claude cuma nerima gambar vektor, foto ga bisa. makanya tiap pemandangan di sini dipotong dan dijiplak jadi bentuk dulu (peer bgt wkwk)
+Belum ada tombolnya. Geser aja ke tempat yang nggak ganggu, nanti dia diam di situ.
+
+</details>
+
+<details>
+<summary>Cara menjalankan perintah Git gimana? Belum pernah buka PowerShell</summary>
+
+1. Pencet tombol Windows, ketik `powershell`, terus Enter. Nanti kebuka jendela yang isinya tulisan.
+2. Ketik `git --version`, terus Enter. Kalau keluar angka versi, lanjut. Kalau error, pasang Git dulu dari [git-scm.com](https://git-scm.com), terus buka ulang PowerShell-nya.
+3. Salin baris `git clone` dari bagian Cara pasang, klik kanan di jendela PowerShell buat menempel, terus Enter.
+4. Restart Claude.
+
+</details>
+
+<details>
+<summary>Cara memperbarui atau menghapusnya?</summary>
+
+Kalau dulu masangnya pakai Git, perbarui pakai perintah ini, terus restart Claude:
+
+```powershell
+git -C "$HOME\.claude\skills\great-wave-papercraft" pull
+```
+
+Kalau cuma mau balik polos, ketik `/start-theme off` aja.
+
+Kalau mau dibuang beneran dan dulu masangnya pakai Git, hapus folder `.claude\skills\great-wave-papercraft` di folder user kalian, terus restart Claude. Kalau masangnya lewat plugin, hapus dari daftar Plugins.
+
+</details>
+
+<details>
+<summary>Bisa pakai gambar sendiri nggak?</summary>
+
+Belum bisa. Tema Claude cuma menerima gambar vektor, foto nggak bisa. Makanya, tiap pemandangan di sini dipotong dan dijiplak jadi bentuk dulu. (Peer banget, wkwk.)
 
 </details>
 
 ## Kredit
 
-- tema 0 dan 1 dari cetakan karya Katsushika Hokusai, tema 2 karya Utagawa Hiroshige. gambarnya dari [koleksi Open Access The Met](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access). nama pelukisnya ada di pojok tiap tema itu
-- `hooks/make-colors.js` itu alat warna bawaan Claude Code yg emang disediain buat disalin ke mod
+- Tema 0 dan 1 dari cetakan karya Katsushika Hokusai, tema 2 dari karya Utagawa Hiroshige. Gambarnya dari [koleksi Open Access The Met](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access). Di aplikasinya, nama pelukisnya ada di pojok ketiga tema itu.
+- `hooks/make-colors.js` itu alat warna bawaan Claude Code yang memang disediakan buat disalin ke mod.
 
-ini project pribadi, bukan buatan Anthropic
+Ini proyek pribadi, bukan buatan Anthropic.
 
 ## Lisensi
 

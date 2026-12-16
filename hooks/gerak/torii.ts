@@ -1,11 +1,16 @@
 // Dihasilkan oleh build-gerak.mjs. Potongan kertas tema torii bergerak kaku di GPU; satuan = viewBox adegan, y ke bawah.
-import { abs, clamp, cos, fract, length, max, picture, scene, shader, sin, size, smoothstep, time, vec2, vec3, vec4 } from 'claude-code/shader'
+import { abs, buffer, clamp, cos, dt, fract, length, max, picture, scene, shader, sin, size, smoothstep, time, values, vec2, vec3, vec4 } from 'claude-code/shader'
+import type { Buffer } from 'claude-code/shader'
+
+// Kekuatan gerak, 0 (persis lukisan diam) sampai 1. Naik atau turun selama 4 detik mengikuti `isMoving`.
+const { isMoving } = values({ isMoving: [0, 1] })
+const level: Buffer = buffer({ size: [1, 1], float: 32 }, () => vec4(clamp(level.at(vec2(0)).x + ((isMoving > 0.5 ? 1 : -1) * dt) / 4, 0, 1)))
 
 const stage = picture(p => {
   const scale = max(size.x / 1440, size.y / 900)
   const q = vec2((p.point.x - size.x / 2) / scale + 720, (size.y / 2 - p.point.y) / scale + 450)
   // Mulai persis dari lukisan diam yang tampil selama shader disiapkan.
-  const wake = smoothstep(0, 4, time)
+  const wake = smoothstep(0, 1, level.at(vec2(0)).x)
   const at = vec2(q)
   let dim = 1
   let px = abs((at.x - 720) * scale + size.x / 2)
@@ -34,4 +39,4 @@ const stage = picture(p => {
   return vec4(col, 1)
 })
 
-export default shader({ fps: 30, passes: [stage] })
+export default shader({ fps: 30, passes: [level, stage] })

@@ -3,6 +3,6 @@
   "owner": { "name": "hilmifuadi" },
   "description": "Papercraft themes for the Claude desktop app.",
   "plugins": [
-    { "name": "great-wave-papercraft", "source": "./", "description": "12 papercraft themes, switched with /start-theme." }
+    { "name": "great-wave-papercraft", "source": "./", "description": "12 papercraft themes with their own chat bubbles and pixel mascots, switched with /start-theme." }
   ]
 }

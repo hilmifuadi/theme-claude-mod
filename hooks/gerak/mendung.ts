@@ -1,5 +1,6 @@
 // Dihasilkan oleh build-gerak.mjs. Potongan kertas tema mendung bergerak kaku di GPU; satuan = viewBox adegan, y ke bawah.
-import { abs, buffer, clamp, cos, floor, max, min, picture, scene, shader, sin, size, smoothstep, sqrt, step, table, time, vec2, vec3, vec4 } from 'claude-code/shader'
+import { abs, buffer, clamp, cos, dt, floor, max, min, picture, scene, shader, sin, size, smoothstep, sqrt, step, table, time, values, vec2, vec3, vec4 } from 'claude-code/shader'
+import type { Buffer } from 'claude-code/shader'
 const p0x0Edge = table([[531,5],[515,29],[509,40],[504,53],[502,68],[502,86],[504,101],[512,119],[522,135],[535,148],[550,159],[568,167],[587,171],[615,176],[640,177],[663,174],[677,170],[693,173],[719,175],[743,171],[759,166],[774,168],[792,170],[810,169],[825,165],[834,168],[868,176],[901,172],[930,159],[954,138],[970,111],[976,79],[975,65],[972,51],[967,37],[960,25],[952,14],[937,-90],[533,-90],[531,5]])
 const p1x0Edge = table([[1280,32],[1253,39],[1236,48],[1221,58],[1190,57],[1167,62],[1146,71],[1127,85],[1112,103],[1099,131],[1082,154],[1076,166],[1073,180],[1071,197],[1073,214],[1082,239],[1092,255],[1105,268],[1120,279],[1138,287],[1185,296],[1197,297],[1222,296],[1243,291],[1248,290],[1263,293],[1289,295],[1313,291],[1329,286],[1344,288],[1362,290],[1380,289],[1395,285],[1418,293],[1530,296],[1530,62],[1429,57],[1409,53],[1388,51],[1372,53],[1353,42],[1325,33],[1295,30],[1280,32]])
 const p2x0Edge = table([[290,207],[269,212],[245,226],[217,226],[199,231],[183,239],[169,251],[158,264],[150,283],[134,306],[129,323],[128,342],[132,360],[141,377],[155,391],[167,399],[186,407],[215,413],[233,414],[251,412],[265,408],[290,412],[308,410],[329,405],[344,407],[364,407],[381,405],[409,412],[428,412],[447,407],[464,399],[478,387],[490,373],[495,361],[498,344],[497,319],[490,302],[483,290],[472,279],[456,268],[440,247],[424,234],[414,229],[397,224],[362,221],[348,214],[326,207],[302,205],[290,207]])
@@ -257,11 +258,15 @@ function back(q: vec2, cx: number, cy: number, turn: number, mx: number, my: num
   return vec2(cx + ox * cos(turn) + oy * sin(turn), cy + oy * cos(turn) - ox * sin(turn))
 }
 
+// Kekuatan gerak, 0 (persis lukisan diam) sampai 1. Naik atau turun selama 4 detik mengikuti `isMoving`.
+const { isMoving } = values({ isMoving: [0, 1] })
+const level: Buffer = buffer({ size: [1, 1], float: 32 }, () => vec4(clamp(level.at(vec2(0)).x + ((isMoving > 0.5 ? 1 : -1) * dt) / 4, 0, 1)))
+
 const stage = picture(p => {
   const scale = max(size.x / 1440, size.y / 900)
   const q = vec2((p.point.x - size.x / 2) / scale + 720, (size.y / 2 - p.point.y) / scale + 450)
   // Mulai persis dari lukisan diam yang tampil selama shader disiapkan.
-  const wake = smoothstep(0, 4, time)
+  const wake = smoothstep(0, 1, level.at(vec2(0)).x)
   const soft = 0.8 / scale
   let found = 0
   let dim = 1
@@ -313,4 +318,4 @@ const stage = picture(p => {
   return vec4(col, 1)
 })
 
-export default shader({ fps: 30, passes: [outline0, outline1, sheets, stage] })
+export default shader({ fps: 30, passes: [outline0, outline1, sheets, level, stage] })

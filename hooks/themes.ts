@@ -86,16 +86,19 @@ export const LOOKS: readonly Look[] = [
   { name: 'The Great Wave', scene: 'great-wave', source: GREAT_WAVE, alt: 'Potongan kertas The Great Wave karya Katsushika Hokusai, ombaknya bergoyang pelan', isSerif: true, user, assistant, colors: greatWaveColors },
   made('redfuji', 'Red Fuji', REDFUJI, 'fuji', true, 'Potongan kertas Red Fuji karya Katsushika Hokusai, awannya bergeser'),
   made('kanbara', 'Salju Kanbara', KANBARA, 'kanbara', true, 'Potongan kertas Salju di Kanbara karya Utagawa Hiroshige, saljunya turun'),
-  made('laut', 'Diorama Laut', LAUT, 'renda', false, 'Diorama laut dari kertas dengan ikan dan terumbu karang'),
-  made('torii', 'Torii Sakura', TORII, 'plakat', true, 'Gerbang torii, pagoda, dan kelopak sakura dari kertas'),
-  made('koi', 'Kolam Koi', KOI, 'gulungan', true, 'Kolam dengan ikan koi dan teratai dari kertas'),
+  made('laut', 'Diorama Laut', LAUT, 'laut', false, 'Diorama laut dari kertas dengan ikan dan terumbu karang'),
+  made('torii', 'Torii Sakura', TORII, 'torii', true, 'Gerbang torii, pagoda, dan kelopak sakura dari kertas'),
+  made('koi', 'Kolam Koi', KOI, 'koi', true, 'Kolam dengan ikan koi dan teratai dari kertas'),
   made('lembah', 'Lembah Kirigami', LEMBAH, 'lembah', false, 'Lembah kertas berlapis dengan matahari atau bulan'),
-  made('origami', 'Origami Jepang', ORIGAMI, 'lipat', true, 'Bangau origami di atas gunung kertas'),
-  made('mendung', 'Mega Mendung', MENDUNG, 'awan', true, 'Awan Mega Mendung dari kertas berlapis'),
+  made('origami', 'Origami Jepang', ORIGAMI, 'origami', true, 'Bangau origami di atas gunung kertas'),
+  made('mendung', 'Mega Mendung', MENDUNG, 'mendung', true, 'Awan Mega Mendung dari kertas berlapis'),
   made('ombak', 'Ombak Ukiyo-e', OMBAK, 'ombak', true, 'Ombak dan matahari gaya ukiyo-e dari kertas'),
   made('memphis', 'Memphis Pop', MEMPHIS, 'memphis', false, 'Bentuk geometris warna-warni gaya Memphis dari kertas'),
   made('meja', 'Meja Scrapbook', MEJA, 'tempel', false, 'Meja kerajinan dengan gunting, pensil, dan kertas warna'),
 ]
+
+// Warna panel tiap adegan, untuk mengalasi teks yang tidak punya balon.
+export const panelOf = (scene: string, mode: 'light' | 'dark'): string => PALETTES[scene]?.[mode].s1 ?? { light: '#fff6e3', dark: '#141f45' }[mode]
 
 export const lookArgs = (look: Look): { args: ThemeSetArgs; problems: readonly string[] } => {
   const { theme, problems } = look.colors()
@@ -104,7 +107,8 @@ export const lookArgs = (look: Look): { args: ThemeSetArgs; problems: readonly s
     problems,
     args: {
       colors: theme,
-      backdrop: { scene: look.scene, glass: { opacity: 0.86 } },
+      // Tanpa blur: latarnya bergerak, jadi buramnya dihitung ulang di GPU pada tiap gambar.
+      backdrop: { scene: look.scene, glass: { blur: 0, opacity: 0.9 } },
       style: {
         Heading: { fontFamily: [look.isSerif ? 'serif' : 'sans'], fontWeight: 'bold', color: 'text-danger' },
         UserMessage: look.user,

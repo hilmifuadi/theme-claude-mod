@@ -1,6 +1,7 @@
 // Dihasilkan oleh build-sway.mjs. Tiap potongan kertas bergerak KAKU (geser dan miring utuh), tidak ditekuk.
 // Satuan x dan y: viewBox di scene.ts, y ke bawah. Jarak negatif berarti di dalam potongan.
-import { abs, buffer, clamp, cos, floor, max, min, picture, scene, shader, sin, size, smoothstep, sqrt, step, table, time, vec2, vec3, vec4 } from 'claude-code/shader'
+import { abs, buffer, clamp, cos, dt, floor, max, min, picture, scene, shader, sin, size, smoothstep, sqrt, step, table, time, values, vec2, vec3, vec4 } from 'claude-code/shader'
+import type { Buffer } from 'claude-code/shader'
 
 const bigEdge = table([[410,66],[399,67],[381,72],[350,74],[336,78],[299,94],[269,113],[241,127],[195,167],[175,182],[134,225],[118,243],[108,253],[95,261],[69,270],[47,271],[30,270],[8,264],[-80,260],[-80,596],[46,595],[127,590],[213,581],[233,577],[274,560],[316,536],[326,525],[373,468],[382,458],[389,454],[419,466],[484,562],[496,574],[530,577],[532,576],[531,572],[535,574],[543,572],[576,562],[565,568],[506,591],[504,592],[506,594],[528,598],[556,598],[571,595],[601,585],[604,578],[602,566],[594,562],[582,560],[578,558],[531,518],[498,479],[478,441],[465,421],[452,388],[446,364],[445,353],[451,302],[454,291],[465,276],[478,263],[481,262],[483,263],[482,268],[484,269],[495,263],[500,255],[505,254],[513,256],[518,258],[519,261],[519,264],[513,271],[513,275],[515,276],[519,275],[527,275],[529,279],[527,287],[520,295],[528,295],[533,293],[537,287],[542,287],[547,290],[548,304],[550,304],[556,291],[556,287],[551,279],[551,276],[559,272],[565,272],[569,277],[568,288],[573,285],[576,279],[579,278],[585,284],[588,295],[595,297],[597,299],[599,304],[597,310],[591,316],[589,320],[607,316],[609,319],[610,325],[609,329],[606,331],[607,332],[613,330],[619,321],[627,320],[630,324],[633,331],[636,326],[635,321],[631,314],[626,310],[629,303],[634,301],[636,292],[640,292],[646,295],[649,299],[649,305],[653,303],[654,301],[653,294],[649,287],[643,282],[637,280],[636,277],[639,259],[651,244],[648,238],[649,234],[633,217],[623,210],[620,206],[621,201],[632,202],[633,201],[634,198],[631,195],[616,190],[606,190],[598,192],[589,190],[554,170],[543,157],[538,149],[540,148],[542,141],[546,141],[542,135],[543,132],[551,129],[553,126],[543,117],[530,114],[525,112],[508,95],[486,86],[470,84],[462,74],[449,71],[435,66],[410,66]])
 const rightEdge = table([[1104,348],[1074,373],[983,461],[979,459],[982,454],[1009,424],[1027,401],[1027,398],[1022,398],[1015,408],[987,433],[983,433],[976,430],[966,437],[955,440],[950,446],[943,447],[939,454],[927,461],[897,495],[896,497],[898,504],[895,507],[870,520],[854,519],[809,545],[705,556],[694,555],[688,551],[675,548],[640,558],[604,564],[580,559],[555,539],[552,536],[543,536],[428,547],[427,596],[455,624],[506,624],[585,593],[596,595],[621,602],[718,620],[771,620],[824,617],[850,614],[926,596],[1004,574],[1240,526],[1240,335],[1104,348]])
@@ -247,6 +248,10 @@ function paintUv(a: vec2, scale: number): vec2 {
   }
   return vec2(clamp(px / size.x, 0.001, 0.999), clamp(py / size.y, 0.001, 0.999))
 }
+// Kekuatan gerak, 0 (persis lukisan diam) sampai 1. Naik atau turun selama 4 detik mengikuti `isMoving`.
+const { isMoving } = values({ isMoving: [0, 1] })
+const level: Buffer = buffer({ size: [1, 1], float: 32 }, () => vec4(clamp(level.at(vec2(0)).x + ((isMoving > 0.5 ? 1 : -1) * dt) / 4, 0, 1)))
+
 const stage = picture(p => {
   const scale = max(size.x / 1166, size.y / 736)
   const soft = 0.8 / scale
@@ -255,7 +260,7 @@ const stage = picture(p => {
 
   // Potongan bawah hanya turun dari posisi asalnya (geser y tidak negatif) supaya tepi bawah jendela tidak bolong.
   // Mulai persis dari lukisan diam yang tampil selama shader disiapkan, lalu hidup pelan-pelan.
-  const wake = smoothstep(0, 4, time)
+  const wake = smoothstep(0, 1, level.at(vec2(0)).x)
   const bigTurn = wake * 0.026 * sin(time * 0.7)
   const rightTurn = wake * 0.014 * sin(time * 0.6 + 2)
   const midX = wake * (8 + 8 * sin(time * 0.75 + 1))
@@ -314,4 +319,4 @@ const stage = picture(p => {
   return vec4(col, 1)
 })
 
-export default shader({ fps: 30, passes: [outline, outline2, sheets, stage] })
+export default shader({ fps: 30, passes: [outline, outline2, sheets, level, stage] })

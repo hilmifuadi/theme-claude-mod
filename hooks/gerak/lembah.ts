@@ -1,5 +1,6 @@
 // Dihasilkan oleh build-gerak.mjs. Potongan kertas tema lembah bergerak kaku di GPU; satuan = viewBox adegan, y ke bawah.
-import { abs, buffer, clamp, cos, floor, max, min, picture, scene, shader, sin, size, smoothstep, sqrt, step, table, time, vec2, vec3, vec4 } from 'claude-code/shader'
+import { abs, buffer, clamp, cos, dt, floor, max, min, picture, scene, shader, sin, size, smoothstep, sqrt, step, table, time, values, vec2, vec3, vec4 } from 'claude-code/shader'
+import type { Buffer } from 'claude-code/shader'
 const p0x0Edge = table([[320,110],[314,113],[305,120],[301,125],[295,137],[285,141],[278,146],[276,153],[276,159],[279,166],[284,171],[292,175],[304,175],[416,175],[428,174],[434,171],[437,166],[437,161],[435,156],[430,151],[416,148],[417,141],[414,132],[405,122],[399,120],[387,118],[374,120],[364,126],[356,116],[343,109],[328,108],[320,110]])
 const p1x0Edge = table([[1240,259],[1232,261],[1218,270],[1209,283],[1205,294],[1196,296],[1185,303],[1180,313],[1180,319],[1184,330],[1193,338],[1199,341],[1206,342],[1253,343],[1369,341],[1377,336],[1381,330],[1381,323],[1378,316],[1371,311],[1355,308],[1354,291],[1347,281],[1336,274],[1323,270],[1309,271],[1290,280],[1284,270],[1277,265],[1268,260],[1259,258],[1249,257],[1240,259]])
 
@@ -105,11 +106,15 @@ function back(q: vec2, cx: number, cy: number, turn: number, mx: number, my: num
   return vec2(cx + ox * cos(turn) + oy * sin(turn), cy + oy * cos(turn) - ox * sin(turn))
 }
 
+// Kekuatan gerak, 0 (persis lukisan diam) sampai 1. Naik atau turun selama 4 detik mengikuti `isMoving`.
+const { isMoving } = values({ isMoving: [0, 1] })
+const level: Buffer = buffer({ size: [1, 1], float: 32 }, () => vec4(clamp(level.at(vec2(0)).x + ((isMoving > 0.5 ? 1 : -1) * dt) / 4, 0, 1)))
+
 const stage = picture(p => {
   const scale = max(size.x / 1440, size.y / 900)
   const q = vec2((p.point.x - size.x / 2) / scale + 720, (size.y / 2 - p.point.y) / scale + 450)
   // Mulai persis dari lukisan diam yang tampil selama shader disiapkan.
-  const wake = smoothstep(0, 4, time)
+  const wake = smoothstep(0, 1, level.at(vec2(0)).x)
   const soft = 0.8 / scale
   let found = 0
   let dim = 1
@@ -143,4 +148,4 @@ const stage = picture(p => {
   return vec4(col, 1)
 })
 
-export default shader({ fps: 30, passes: [outline0, sheets, stage] })
+export default shader({ fps: 30, passes: [outline0, sheets, level, stage] })
