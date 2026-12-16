@@ -1,6 +1,7 @@
 import type { ThemeMessageRule } from 'claude-code'
 
 import * as fuji from './fuji'
+import * as kanbara from './kanbara'
 
 // Bentuk kertas balon chat. U dan U2 ikut mode terang/gelap lewat nama warna pesan; bg-assistant-message
 // dipakai sebagai warna lapis kedua, karena balon Claude sendiri memakai surface-2.
@@ -93,6 +94,7 @@ const rings = (front: typeof U | typeof PAPER, inner: typeof U2 | `#${string}`, 
 
 export const PAPERS = {
   fuji,
+  kanbara,
   tumpuk: stacked(16, 6, '#f5a59a'),
   lembah: stacked(16, 6, '#ffb870'),
   memphis: stacked(18, 8, '#ffd02e'),

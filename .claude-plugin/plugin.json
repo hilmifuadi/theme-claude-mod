@@ -1,6 +1,6 @@
 {
   "name": "great-wave-papercraft",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "12 papercraft themes for the Claude desktop app, from The Great Wave to a scrapbook table. Switch with /start-theme [N].",
   "author": { "name": "hilmifuadi" },
   "repository": "https://github.com/hilmifuadi/theme-claude-mod",

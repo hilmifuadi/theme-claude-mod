@@ -126,13 +126,13 @@ test('karakter tampil sesuai temanya, posenya beda tiap kegiatan', async ($, on)
     return found?.props.source
   }
   const seen = new Set<string | undefined>()
-  for (const theme of ['0', '1']) {
+  for (const theme of ['0', '1', '2']) {
     await run($, theme)
     for (const mode of ['thinking', 'tool-use', 'responding']) {
       seen.add(await draw(mode))
     }
   }
-  expect(seen.size).toBe(6)
+  expect(seen.size).toBe(9)
   expect(seen.has(undefined)).toBe(false)
   await run($, '3')
   expect(await draw('thinking')).toBeUndefined()
