@@ -103,3 +103,9 @@ test('gerak hanya lewat shader, tidak ada SVG beranimasi yang digambar ulang CPU
     await ui.unmount()
   }
 })
+
+test('kertas balon tidak diulang, karena sambungan ubinnya tampak sebagai garis', () => {
+  for (const look of LOOKS) {
+    expect(JSON.stringify([look.user, look.assistant])).not.toContain('"repeat"')
+  }
+})

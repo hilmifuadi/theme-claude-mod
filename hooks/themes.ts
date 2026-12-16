@@ -2,7 +2,7 @@ import type { ThemeMessageRule, ThemeSetArgs } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
 import { PALETTES } from './palettes'
-import { PAPERS } from './papers'
+import { foamy, PAPERS } from './papers'
 import { SCENE as GREAT_WAVE } from './scene'
 import { SCENE as KANBARA } from './scenes/kanbara'
 import { SCENE as KOI } from './scenes/koi'
@@ -48,25 +48,14 @@ const greatWaveColors = () =>
   },
 })
 
-// Kertas biru dengan buih di sisi kiri dan kanan; buihnya berulang setinggi pesan.
-const foam = [8, 22].map(y => `M8 ${y}a7 7 0 0 0 0 14ZM36 ${y}a7 7 0 0 1 0 14Z`).join('')
+// Kertas biru dengan buih di sisi kiri dan kanan.
 const user: ThemeMessageRule = {
   color: '#ffffff',
   backgroundColor: '#1d4c9c',
   paddingX: 24,
   paddingY: 12,
   shadow: { y: 4, blur: 7, color: '#0b1a3c59' },
-  fill: {
-    vector: {
-      viewBox: 44,
-      slice: [8, 12, 8, 12],
-      repeat: true,
-      paths: [
-        { d: foam, color: '#a9d2f7' },
-        { d: 'M7 0H37V44H7Z', color: '#1d4c9c' },
-      ],
-    },
-  },
+  fill: { vector: foamy('#1d4c9c', '#a9d2f7') },
 }
 
 // Kertas washi di atas selembar biru, dengan cap merah di pojok kanan atas.

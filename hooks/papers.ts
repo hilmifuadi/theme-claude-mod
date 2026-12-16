@@ -52,7 +52,18 @@ const stacked = (r: number, off: number, back: string): Pair => {
   }
 }
 
-const foam = [8, 22].map(y => `M8 ${y}a7 7 0 0 0 0 14ZM36 ${y}a7 7 0 0 1 0 14Z`).join('')
+// Tanpa `repeat`: sambungan antar ubinnya tampak sebagai garis pada lebar dan skala layar tertentu.
+// Jadi gelombang kecil diam di sudut, dan satu gelombang panjang di tengah ikut melar.
+const foam = ([[8, 7], [22, 2], [26, 7]] as const).map(([y, r]) => `M8 ${y}a7 ${r} 0 0 0 0 ${2 * r}ZM36 ${y}a7 ${r} 0 0 1 0 ${2 * r}Z`).join('')
+type Color = typeof U | typeof U2 | `#${string}`
+export const foamy = (front: Color, back: Color): Vector => ({
+  viewBox: [44, 48],
+  slice: [22, 12, 22, 12],
+  paths: [
+    { d: foam, color: back },
+    { d: 'M7 0H37V48H7Z', color: front },
+  ],
+})
 // Bunga sakura di (cx, cy): lima kelopak diputar, ditulis sebagai titik jadi.
 const sakura = (cx: number, cy: number): string =>
   [0, 72, 144, 216, 288]
@@ -66,7 +77,8 @@ const sakura = (cx: number, cy: number): string =>
 // Sudut dipotong cekung, seperti plakat kuil.
 const notched = (size: number, n: number): string =>
   `M${n} 0H${size - n}A${n} ${n} 0 0 0 ${size} ${n}V${size - n}A${n} ${n} 0 0 0 ${size - n} ${size}H${n}A${n} ${n} 0 0 0 0 ${size - n}V${n}A${n} ${n} 0 0 0 ${n} 0Z`
-const scallop = 'M12 0H24A12 12 0 0 1 36 12V29A6 6 0 0 1 24 29A6 6 0 0 1 12 29A6 6 0 0 1 0 29V12A12 12 0 0 1 12 0Z'
+const scallop = `M12 0H72A12 12 0 0 1 84 12V78${'a6 6 0 0 1 -12 0'.repeat(7)}V12A12 12 0 0 1 12 0Z`
+const lace = (color: typeof U | typeof PAPER): Vector => ({ viewBox: 84, slice: [12, 36, 12, 36], paths: [{ d: scallop, color }] })
 const rings = (front: typeof U | typeof PAPER, inner: typeof U2 | `#${string}`, outer: `#${string}`): Vector => ({
   viewBox: 96,
   slice: 32,
@@ -83,8 +95,8 @@ export const PAPERS = {
   memphis: stacked(18, 8, '#ffd02e'),
   // Scalloped: tepi bawah bergelombang seperti renda kertas.
   renda: {
-    user: user({ viewBox: 36, slice: 12, repeat: true, paths: [{ d: scallop, color: U }] }, [12, 20, 18, 20]),
-    assistant: assistant({ viewBox: 36, slice: 12, repeat: true, paths: [{ d: scallop, color: PAPER }] }, [20, 24, 26, 24]),
+    user: user(lace(U), [12, 20, 18, 20]),
+    assistant: assistant(lace(PAPER), [20, 24, 26, 24]),
   },
   plakat: {
     user: user({ viewBox: 48, slice: 12, paths: [{ d: notched(48, 10), color: U }] }),
@@ -153,18 +165,7 @@ export const PAPERS = {
   },
   awan: { user: user(rings(U, U2, '#ffffff'), [20, 30, 20, 30]), assistant: assistant(rings(PAPER, '#ffb454', '#b8434a'), [28, 34, 28, 34]) },
   ombak: {
-    user: user(
-      {
-        viewBox: 44,
-        slice: [8, 12, 8, 12],
-        repeat: true,
-        paths: [
-          { d: foam, color: U2 },
-          { d: 'M7 0H37V44H7Z', color: U },
-        ],
-      },
-      [12, 24, 12, 24],
-    ),
+    user: user(foamy(U, U2), [12, 24, 12, 24]),
     assistant: assistant(
       {
         viewBox: 96,
