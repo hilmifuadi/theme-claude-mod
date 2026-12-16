@@ -82,7 +82,7 @@ The mod makes no network calls and reads none of your messages. It stores one va
 ## Limits
 
 - Made for the Claude desktop app, and tried only on Windows. macOS, Linux and mobile are untested.
-- The install routes through the marketplace have not been tried yet. The skills folder is the one I use.
+- Installing from the marketplace works with `claude plugin install` on Windows. The desktop app buttons have not been tried yet. I use the skills folder myself.
 - On some graphics cards the app may decide to show the still picture.
 - The code comments are in Indonesian.
 

@@ -82,7 +82,7 @@ mod ini ga nyambung ke internet dan ga baca chat kalian. yg disimpen cuma satu, 
 ## Kekurangannya
 
 - dibuat buat Claude desktop dan baru dicoba di Windows. macOS, Linux, sama HP blm dites
-- cara pasang lewat marketplace blm gw coba. yg gw pakai sendiri yg folder skills
+- pasang lewat marketplace udh gw coba pakai `claude plugin install` di Windows, jalan. yg lewat tombol di aplikasi desktop blm gw coba. gw sendiri pakai yg folder skills
 - di beberapa kartu grafis, aplikasinya bisa aja milih nampilin gambar diem
 
 ## FAQ
