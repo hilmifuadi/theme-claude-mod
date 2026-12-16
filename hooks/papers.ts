@@ -56,7 +56,7 @@ const stacked = (r: number, off: number, back: string): Pair => {
 // Jadi gelombang kecil diam di sudut, dan satu gelombang panjang di tengah ikut melar.
 const foam = ([[8, 7], [22, 2], [26, 7]] as const).map(([y, r]) => `M8 ${y}a7 ${r} 0 0 0 0 ${2 * r}ZM36 ${y}a7 ${r} 0 0 1 0 ${2 * r}Z`).join('')
 type Color = typeof U | typeof U2 | `#${string}`
-export const foamy = (front: Color, back: Color): Vector => ({
+const foamy = (front: Color, back: Color): Vector => ({
   viewBox: [44, 48],
   slice: [22, 12, 22, 12],
   paths: [

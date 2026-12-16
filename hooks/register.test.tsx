@@ -109,3 +109,31 @@ test('kertas balon tidak diulang, karena sambungan ubinnya tampak sebagai garis'
     expect(JSON.stringify([look.user, look.assistant])).not.toContain('"repeat"')
   }
 })
+
+test('chidori muncul hanya di tema 0, posenya beda tiap kegiatan', async ($, on) => {
+  watch(on)
+  on('ui.render', { component: 'Spinner' }, ($$, e) => {
+    const { Text } = $$.ui.resolve(e)
+
+    return <Text>Working</Text>
+  })
+  await start($)
+  const draw = async (mode: string) => {
+    const ui = await $.ui.mount({ plugin: 'great-wave-papercraft', surface: 'desktop', component: 'Spinner', props: { word: 'Working', message: null, suffix: '…', mode } } as never)
+    const found = (await ui.find({ type: 'Svg' })) as { props: { source: string } } | undefined
+    await ui.unmount()
+
+    return found?.props.source
+  }
+  const seen = new Set<string | undefined>()
+  for (const mode of ['thinking', 'tool-use', 'responding']) {
+    seen.add(await draw(mode))
+  }
+  expect(seen.size).toBe(3)
+  expect(seen.has(undefined)).toBe(false)
+  await run($, '3')
+  expect(await draw('thinking')).toBeUndefined()
+  await run($, '0')
+  await run($, 'off')
+  expect(await draw('thinking')).toBeUndefined()
+})

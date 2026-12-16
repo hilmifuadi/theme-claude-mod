@@ -2,7 +2,7 @@ import type { ThemeMessageRule, ThemeSetArgs } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
 import { PALETTES } from './palettes'
-import { foamy, PAPERS } from './papers'
+import { PAPERS } from './papers'
 import { SCENE as GREAT_WAVE } from './scene'
 import { SCENE as KANBARA } from './scenes/kanbara'
 import { SCENE as KOI } from './scenes/koi'
@@ -15,6 +15,7 @@ import { SCENE as OMBAK } from './scenes/ombak'
 import { SCENE as ORIGAMI } from './scenes/origami'
 import { SCENE as REDFUJI } from './scenes/redfuji'
 import { SCENE as TORII } from './scenes/torii'
+import { assistant, user } from './seigaiha'
 
 // ---------- tema 0: The Great Wave ----------
 const greatWaveColors = () =>
@@ -47,39 +48,6 @@ const greatWaveColors = () =>
     },
   },
 })
-
-// Kertas biru dengan buih di sisi kiri dan kanan.
-const user: ThemeMessageRule = {
-  color: '#ffffff',
-  backgroundColor: '#1d4c9c',
-  paddingX: 24,
-  paddingY: 12,
-  shadow: { y: 4, blur: 7, color: '#0b1a3c59' },
-  fill: { vector: foamy('#1d4c9c', '#a9d2f7') },
-}
-
-// Kertas washi di atas selembar biru, dengan cap merah di pojok kanan atas.
-const assistant: ThemeMessageRule = {
-  color: 'text-primary',
-  backgroundColor: 'surface-2',
-  paddingTop: 20,
-  paddingBottom: 26,
-  paddingLeft: 30,
-  paddingRight: 48,
-  shadow: { y: 5, blur: 8, color: '#0b1a3c4d' },
-  fill: {
-    vector: {
-      viewBox: 96,
-      slice: [46, 46, 12, 12],
-      paths: [
-        { d: 'M0 7H89V96H0Z', color: '#2c6dc4' },
-        { d: 'M7 0H96V89H7Z', color: 'surface-2' },
-        { d: 'M60 10H82A4 4 0 0 1 86 14V36A4 4 0 0 1 82 40H60A4 4 0 0 1 56 36V14A4 4 0 0 1 60 10Z', color: '#d8292c' },
-        { d: 'M71 16V33M63 21V33H79V21', strokeWidth: 2.4, color: '#fff6e6' },
-      ],
-    },
-  },
-}
 
 // ---------- tema 1 dan seterusnya ----------
 const mix = (a: string, b: string): `#${string}` =>

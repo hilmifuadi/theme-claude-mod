@@ -1,11 +1,15 @@
 import type { EngineInterface, Register } from 'claude-code'
 
+import { indicator } from './indicator'
 import { lookArgs, LOOKS } from './themes'
 
 const COMMAND = 'start-theme'
 const KEY = 'tema'
 
 const OFF = 'off'
+
+// Tema yang sedang dipakai; undefined kalau dimatikan.
+let worn: string | undefined
 
 const list = (): string => [...LOOKS.map((look, i) => `${i} ${look.name}`), `${OFF} tampilan asli Claude`].join('\n')
 
@@ -14,6 +18,7 @@ async function dress($: EngineInterface, index: number): Promise<void> {
   if (look === undefined) {
     return
   }
+  worn = look.scene
   const { args, problems } = lookArgs(look)
   const unpainted = problems.find(line => line.startsWith("Desktop won't paint"))
   if (unpainted !== undefined) {
@@ -50,6 +55,7 @@ export const register: Register = on => {
     const typed = e.args.trim().toLowerCase()
     if (typed === OFF) {
       await $.theme.clear()
+      worn = undefined
       await $.store.set(KEY, OFF)
 
       return { text: 'Tema dimatikan. Nyalakan lagi dengan /start-theme [N].' }
@@ -64,6 +70,22 @@ export const register: Register = on => {
     await $.store.set(KEY, index)
 
     return { text: `Tema ${index}: ${look.name}` }
+  })
+
+  // Baris "sedang bekerja": gambarnya ditaruh di depan, teks dan waktunya tetap milik aplikasi.
+  on('ui.render', { component: 'Spinner' }, async ($, e, next) => {
+    if (e.surface !== 'desktop' || worn !== 'great-wave') {
+      return next(e)
+    }
+    const { Box, Svg } = $.ui.resolve(e)
+    const { source, alt } = indicator(e.props.mode)
+
+    return (
+      <Box flexDirection="row" alignItems="center" gap={1}>
+        <Svg source={source} alt={alt} width={84} height={48} />
+        {await next(e)}
+      </Box>
+    )
   })
 
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
