@@ -84,7 +84,7 @@ const made = (id: string, name: string, source: string, paper: keyof typeof PAPE
 // Urutan daftar ini adalah nomor temanya.
 export const LOOKS: readonly Look[] = [
   { name: 'The Great Wave', scene: 'great-wave', source: GREAT_WAVE, alt: 'Potongan kertas The Great Wave karya Katsushika Hokusai, ombaknya bergoyang pelan', isSerif: true, user, assistant, colors: greatWaveColors },
-  made('redfuji', 'Red Fuji', REDFUJI, 'gulungan', true, 'Potongan kertas Red Fuji karya Katsushika Hokusai, awannya bergeser'),
+  made('redfuji', 'Red Fuji', REDFUJI, 'fuji', true, 'Potongan kertas Red Fuji karya Katsushika Hokusai, awannya bergeser'),
   made('kanbara', 'Salju Kanbara', KANBARA, 'tumpuk', true, 'Potongan kertas Salju di Kanbara karya Utagawa Hiroshige, saljunya turun'),
   made('laut', 'Diorama Laut', LAUT, 'renda', false, 'Diorama laut dari kertas dengan ikan dan terumbu karang'),
   made('torii', 'Torii Sakura', TORII, 'plakat', true, 'Gerbang torii, pagoda, dan kelopak sakura dari kertas'),

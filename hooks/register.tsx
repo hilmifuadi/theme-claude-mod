@@ -74,15 +74,15 @@ export const register: Register = on => {
 
   // Baris "sedang bekerja": gambarnya ditaruh di depan, teks dan waktunya tetap milik aplikasi.
   on('ui.render', { component: 'Spinner' }, async ($, e, next) => {
-    if (e.surface !== 'desktop' || worn !== 'great-wave') {
+    const drawn = worn === undefined ? undefined : indicator(worn, e.props.mode)
+    if (e.surface !== 'desktop' || drawn === undefined) {
       return next(e)
     }
     const { Box, Svg } = $.ui.resolve(e)
-    const { source, alt } = indicator(e.props.mode)
 
     return (
       <Box flexDirection="row" alignItems="center" gap={1}>
-        <Svg source={source} alt={alt} width={84} height={48} />
+        <Svg source={drawn.source} alt={drawn.alt} width={84} height={48} />
         {await next(e)}
       </Box>
     )

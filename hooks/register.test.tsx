@@ -110,7 +110,7 @@ test('kertas balon tidak diulang, karena sambungan ubinnya tampak sebagai garis'
   }
 })
 
-test('chidori muncul hanya di tema 0, posenya beda tiap kegiatan', async ($, on) => {
+test('karakter tampil sesuai temanya, posenya beda tiap kegiatan', async ($, on) => {
   watch(on)
   on('ui.render', { component: 'Spinner' }, ($$, e) => {
     const { Text } = $$.ui.resolve(e)
@@ -126,10 +126,13 @@ test('chidori muncul hanya di tema 0, posenya beda tiap kegiatan', async ($, on)
     return found?.props.source
   }
   const seen = new Set<string | undefined>()
-  for (const mode of ['thinking', 'tool-use', 'responding']) {
-    seen.add(await draw(mode))
+  for (const theme of ['0', '1']) {
+    await run($, theme)
+    for (const mode of ['thinking', 'tool-use', 'responding']) {
+      seen.add(await draw(mode))
+    }
   }
-  expect(seen.size).toBe(3)
+  expect(seen.size).toBe(6)
   expect(seen.has(undefined)).toBe(false)
   await run($, '3')
   expect(await draw('thinking')).toBeUndefined()
